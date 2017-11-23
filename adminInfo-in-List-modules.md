@@ -38,14 +38,43 @@ adminInfo = {
 By default, a list module shows all available, visible bones in the order as they are defined in the underlying skeleton. This behavior can be entirely changed to a pre-defined selection and order using the **columns** flag, which contains a list of bone names.
 
 ```python
-adminInfo = {
-	"column": ["creationdate", "age", "name"]
-}
+"column": ["creationdate", "age", "name"]
 ```
+
+Like shown on top, a variable can also be used to specify the list of columns.
+
+# context
 
 # filter
 
-# context
+Using **filter**, a more specific filtering passed to the list-function of the handled list module can be specified. It requires for a dict providing parameters which are later passed to the [mergeExternalFilter()](https://docs.viur.is/latest/reference_db.html#server.db.Query.mergeExternalFilter) function of the server's query API to build the desired filtering query.
+
+```python
+"filter": {"status": "active", "orderby": "creationdate", "orderdir": 1} #order active persons descending by creationdate
+```
+
+Please note, that changing the filter may require the creation and rebuilding of a new index. The best way to do it is first run the app with the filter locally, then later on deploy the index file as described [in the server's wiki](https://github.com/viur-framework/server/wiki/gcloud-1x1#rebuild-datastore-indexes).
+
+# preview (previewurl)
+
+Configures the preview (eye) button. This button is used in list modules to open or view an database entry in another context, e.g. as rendered HTML page in the front-end or in other ways.
+
+It requires either for a string with an URL, where placeholders can be used in the form {{placeholder}}. Any value from the underlying dataset can be used, and {{module}} will be replaced by the module's name.
+
+```python
+"preview": "/{{module}}/view/{{key}}"   # this is a simple preview
+```
+
+To provide multiple previews, a dict can be specified, where every entry is presented by a key-value pair (key is the name in the dropdown-list that is shown in case of more than one entries, the value represents the URL to be called, with the same placeholer notation as described above.
+
+```python
+# A preview configuration providing three options.
+"preview": {
+	"Edit with App": "/{{module}}/app/{{key}}",
+	"Web-Preview": "/{{module}}/view/{{key}}",
+	"PDF-File": "/{{module}}/showPDF/{{key}}"
+}
+```
 
 # views
 
