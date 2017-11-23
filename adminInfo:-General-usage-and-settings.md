@@ -30,9 +30,7 @@ The **handler** is the only mandatory option required in an adminInfo. It specif
 
 
 ```python
-adminInfo = {
-	"handler": "list.persons"
-}
+"handler": "list.persons"
 ```
 
 Above example is a more distinctive notation for the handler to enable the correct module recognition for module-based plugins additionally to the default behavior relating to the list handler.
@@ -40,9 +38,7 @@ Above example is a more distinctive notation for the handler to enable the corre
 # name
 
 ```python
-adminInfo = {
-	"name": u"Persons"
-}
+"name": u"Persons"
 ```
 
 This is the name used for the module in the module bar on the left.
@@ -50,9 +46,7 @@ This is the name used for the module in the module bar on the left.
 # icon
 
 ```python
-adminInfo = {
-	"icon": u"/static/images/icons/heads.png"
-}
+"icon": u"/static/images/icons/heads.png"
 ```
 
 Specifies a custom icon path to visually better describe the module. The path starty, by default, from the vi/ directory, so that one can specify it to ViUR standard modules using "icons/modules/users.svg" or an absolute path relating to the domain can be specified, like above.
@@ -62,9 +56,7 @@ Specifies a custom icon path to visually better describe the module. The path st
 This boolean option can be specified, setting it to True, to hide the module in the module bar on the left. Anyway, it the specified information is provided to the Vi to show and run the module in other context, e.g. in case of a relationalBone selection function.
 
 ```python
-adminInfo = {
-	"hideInMainBar": True  # hide this module in the general module bar on the left
-}
+"hideInMainBar": True
 ```
 
 # sortIndex
@@ -72,15 +64,19 @@ adminInfo = {
 Allows to specify another sorting. By default, modules are sorted in alphabetical order. To change this behavior, a sortIndex has to set in the adminInfo to allow for another sorting. The higher the number, the lower it is sorted. The best way is to provide negative sort indices, where the lowest number will be presented the highest.
 
 ```python
-# first module
-adminInfo = {
-	"sortIndex": 10
-}
+# first adminInfo...
+"sortIndex": 10
 
-# second module
-adminInfo = {
-	"sortIndex": 20
-}
+# ...second adminInfo
+"sortIndex": 20
 ```
 
 If different modules share the same sortIndex, they are first sorted by sortIndex, then by alphabetical order.
+
+# disabledFunctions
+
+Defines a list of toolbar functions that should be disabled in general.
+
+# actions
+
+Defines a list of toolbar functions that should additionally be made available in the module.
