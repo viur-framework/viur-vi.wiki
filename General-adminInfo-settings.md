@@ -91,17 +91,7 @@ If different modules share the same sortIndex, they are first sorted by sortInde
 ***
 # List
 
-This section of the adminInfo describes only adminInfo options relating to the list handler.
 
-## columns
-
-## filter
-
-## context
-
-## views
-
-## rootNodeOf
 
 ***
 # Hierarchy
