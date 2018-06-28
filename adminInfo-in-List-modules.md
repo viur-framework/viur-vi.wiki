@@ -55,6 +55,10 @@ Using **filter**, a more specific filtering passed to the list-function of the h
 
 Please note, that changing the filter may require the creation and rebuilding of a new index. The best way to do it is first run the app with the filter locally, then later on deploy the index file as described [in the server's wiki](https://github.com/viur-framework/server/wiki/gcloud-1x1#rebuild-datastore-indexes).
 
+# hideInMainBar (deprecated)
+
+Same as [mode="hidden"](#mode).
+
 # mode
 
 Allows to view the list module in different modes. Allowed values are
@@ -63,7 +67,7 @@ Allows to view the list module in different modes. Allowed values are
 - "hidden" to hide the entire module in the main menu (same as `"hideInMainBar": True`)
 - "group" use the main entry of the module only as grouper for subsequent views. This is only useful when [views](#views) are used.
 
-# preview (previewurl)
+# preview
 
 Configures the preview (eye) button. This button is used in list modules to open or view an database entry in another context, e.g. as rendered HTML page in the front-end or in other ways.
 
@@ -83,6 +87,10 @@ To provide multiple previews, a dict can be specified, where every entry is pres
 	"PDF-File": "/{{module}}/showPDF/{{key}}"
 }
 ```
+
+# previewurl (deprecated)
+
+Same as [preview](#preview).
 
 # views
 
