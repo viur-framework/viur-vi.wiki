@@ -33,6 +33,10 @@ adminInfo = {
 }
 ```
 
+# autoload
+
+By default, this option is True. It can be configured to False to avoid auto-loading the list. This is necessary when loading data is performed or initiated by another task, e.g. a plugin that filters data.
+
 # columns
 
 By default, a list module shows all available, visible bones in the order as they are defined in the underlying skeleton. This behavior can be entirely changed to a pre-defined selection and order using the **columns** flag, which contains a list of bone names.
@@ -113,6 +117,51 @@ adminInfo = {
 			"filter": {"active": "0"}
 		}]
 }
+```
+# views.request
+
+This is a special addition to the above "views" option. If "views.request" is specified with an adminInfo or even another, subsequent view info, the vi calls the specified function on the module to request the views. This feature can be used when there are many generated views or when views are built using queried data from the database.
+
+Let's have an example. We have a module "order" that should also provide views for those customer with the highest purchasing power. This module can be defined this way:
+
+```python
+class Orders(List):
+
+    # This is the usual adminInfo
+    adminInfo = {
+        "name": u"Orders",
+        "handler": "list.order",
+        "icon": "/static/images/order.svg",
+        "filter": {"orderby": "orderdate"},
+        "views.request": "getPowerCustomerViews"    #Here we define, which function to call
+                                                    #within the module to request further
+                                                    #views
+    }
+
+    @exposed
+    def getPowerCustomerViews(self, *args, **kwargs):
+        # This function is then called on demand when the views are needed.
+
+        q = conf["viur.mainApp"].customer.viewSkel().all()
+        q = conf["viur.mainApp"].customer.listFilter(q)
+
+        if not q:
+            return None
+
+        q.order(("totalorders", db.DESCENDING))
+
+        views = []
+
+        for customer in q.fetch(limit=12):
+            view = {
+                "name": customer["name"],
+                "icon": customer["logo"]["dest"]["servingurl"] if customer["logo"] else "/static/images/order.svg",
+                "filter": {"customer.dest.key": str(customer["key"]), "orderby": "orderdate"},
+            }
+
+            views.append(view)
+
+        return json.dumps(views)
 ```
 
 # rootNodeOf
