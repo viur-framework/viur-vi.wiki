@@ -11,7 +11,7 @@ adminInfo = {
 	"filter": {"orderby": "finishdate", "orderdir": "1"},
 	"preview": "/{{module}}/view/{{key}}",
 	"actions": ["exportcsv"],
-	"sortIndex": -40,
+	"sortIndex": 4,
 	"views": [{
 		"name": u"Open",
 		"icon": "icons/modules/recently-edited.svg",
