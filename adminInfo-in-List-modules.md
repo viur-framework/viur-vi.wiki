@@ -42,7 +42,7 @@ By default, this option is True. It can be configured to False to avoid auto-loa
 By default, a list module shows all available, visible bones in the order as they are defined in the underlying skeleton. This behavior can be entirely changed to a pre-defined selection and order using the **columns** flag, which contains a list of bone names.
 
 ```python
-"column": ["creationdate", "age", "name"]
+"columns": ["creationdate", "age", "name"]
 ```
 
 Like shown on top, a variable can also be used to specify the list of columns.
