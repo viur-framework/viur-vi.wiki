@@ -25,7 +25,7 @@ The display is controlled by the handler in the adminInfo. The following values 
 **BREAKING:** removed embedsvg and icon parameter
 > Porting: rename _embedsvg_ and _icon_ to _name_
 
-**NEW** added path parameter
+**NEW:** added path parameter
 > The Icon class can now has a path to an icon instead of a icon name 
 
 
