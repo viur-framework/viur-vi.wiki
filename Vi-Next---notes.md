@@ -23,11 +23,23 @@ The display is controlled by the handler in the adminInfo. The following values 
 # Flare Next
 ## Icon Class
 **BREAKING:** removed embedsvg and icon parameter
-> Porting: rename _embedsvg_ and _icon_ to _name_
+> Porting: rename _embedsvg_ and _icon_ to _value_
 
-**NEW:** added path parameter
-> The Icon class can now has a path to an icon instead of a icon name 
+**NEW:** added fallbackIcon parameter
+> If the icon cannot be loaded, the fallback icon is used. It must be a SVG
 
+**NEW:** added title parameter
+> Will be written to the element
+
+**NEW:** added classes parameter
+> Must be a list of classes to be used additionally
+
+## Noci Class
+**BREAKING:** Has been removed
+> Porting: for icons with svg, jpg or fileBone use the new icon class If you need badges, use the new BadgeIcon class provided by Icon
+
+## SvgIcon Class
+**NEW:** For a raw svg use the class SVIcon, the value could be a svgname or a svgpath.
 
 
 
