@@ -19,8 +19,32 @@ The display is controlled by the handler in the adminInfo. The following values 
 * YesNoDialog > flare.popup import Confirm
 * InputDialog > flare.popup import Prompt
 
+
+# Panes
+**BREAKING:** Has been removed
+> Porting: Needs to be rebuilt with Flare views.
+
+
 ***
 # Flare Next
+
+## Views
+A view consists of a View class, which is responsible for the registration of the logic and the ViewWidget class, which is responsible for the display. 
+
+### helpers
+**registerViews**
+takes a path parameter. All View Classes underneath this folder are registered
+> e.g. registerViews(os.path.join(root,"views"))
+
+**addView**
+register a single View. The first parameter is the view Class which should be registered. The second optional parameter overrides the view name.
+> addView(exampleClass)
+
+**generateView**
+overrides the view name and build Classlevel parameters. Parameters (view,moduleName,actioName,name=None, data=())
+>generateView(handlerCls,moduleName,handler,data=moduleInfo)
+
+
 ## Icon Class
 **BREAKING:** removed embedsvg and icon parameter
 > Porting: rename _embedsvg_ and _icon_ to _value_
