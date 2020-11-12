@@ -25,10 +25,12 @@ The display is controlled by the handler in the adminInfo. The following values 
 > Porting: Needs to be rebuilt with Flare views.
 ## Example: EditPane to EditView
 
-`pane = EditPane(translate("Add"), closeable=True, iconURL="icon-add",iconClasses=["modul_%s" % self.parent().parent().module, "apptype_list", "action_add" ])
+```Python
+pane = EditPane(translate("Add"), closeable=True, iconURL="icon-add",iconClasses=["modul_%s" % self.parent().parent().module, "apptype_list", "action_add" ])
 conf["mainWindow"].stackPane( pane )
 edwg = EditWidget(self.parent().parent().module, EditWidget.appList, context=self.parent().parent().context)
-pane.addWidget( edwg )`
+pane.addWidget( edwg )
+```
 
 
 
