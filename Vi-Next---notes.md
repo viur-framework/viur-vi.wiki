@@ -26,12 +26,26 @@ The display is controlled by the handler in the adminInfo. The following values 
 ## Example: EditPane to EditView
 
 ```Python
+#create a pane
 pane = EditPane(translate("Add"), closeable=True, iconURL="icon-add",iconClasses=["modul_%s" % self.parent().parent().module, "apptype_list", "action_add" ])
+#add a pane
 conf["mainWindow"].stackPane( pane )
+#create a widget
 edwg = EditWidget(self.parent().parent().module, EditWidget.appList, context=self.parent().parent().context)
+#add a widget to pane
 pane.addWidget( edwg )
 ```
-
+With views we now have an editView which always contains the edit widget. (/views/edit)
+```Python
+conf["mainWindow"].openNewMainView(
+		translate( "Add" ), 			          #displayname
+		"icon-add", 					  #icon
+		"edithandler",					  #viewname edithandler can be used for add and edit action
+		self.parent().parent().module,	                  #modulename 
+		"add",						  #action
+		data = {"context":self.parent().parent().context} #here we transfer needed data to the new view
+	)
+```
 
 
 ***
