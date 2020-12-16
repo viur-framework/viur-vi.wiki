@@ -5,9 +5,13 @@ There are different ways to display a hierarchy or a tree.
 The display is controlled by the handler in the adminInfo. The following values are valid.
 
 - tree: default tree widget
-- tree.file (tree.simple.file): a step by step navigation through the tree with file leafs
+- tree.file and tree.simple.file: a step by step navigation through the tree with file leafs
 - tree.browser: step-by-step navigation through the tree
-- hierarchy: like default tree widget but without leafs
+- tree.hierarchy: like default tree widget but without leafs
+
+# Config flow
+- ```Python from vi.config import conf ``` now returns the flare config
+- the Adminscreen __init__ overrides the flare config with projectspecific configurations
 
 
 # Porting
