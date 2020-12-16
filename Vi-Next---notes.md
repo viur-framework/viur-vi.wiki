@@ -12,6 +12,7 @@ The display is controlled by the handler in the adminInfo. The following values 
 # Config flow
 - ```Python from vi.config import conf ``` now returns the flare config
 - the Adminscreen __init__ overrides the flare config with projectspecific configurations
+- to inject further complex data use the bindApp function in flare.__init__.py.  
 
 
 # Porting
