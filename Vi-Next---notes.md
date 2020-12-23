@@ -25,25 +25,38 @@ The display is controlled by the handler in the adminInfo. The following values 
 * html5.ext.popup > flare.popup
 * html5.ignite.Input > flare.input import Input
 * html5.ignite.Table > flare.ignite import Table
-* vi.network > flare.network
 * html5.utils > flare.utils
 * YesNoDialog > flare.popup import Confirm
 * InputDialog > flare.popup import Prompt
+* from vi import html5 > from flare import html5
+* vi.i18n > flare.i18n
+* vi.network > flare.Network
+* priorityqueue > vi.priorityqueue
+* from vi.framework.components.button import Button > from flare.button import Button
+* from config import conf > from vi.config import conf
+
+## Porting a simple action Plugin
+* replace imports
+* remove old css classes like "icon"
+* add new css Classes: ["btn","bar-item", "btn--small"]
+* add an Icon to the Button:
+   * add icon="icon-XX" to the Button super-call
 
 
-# Panes
+
+## Panes
 **BREAKING:** Has been removed
 > Porting: Needs to be rebuilt with Flare views.
-## Example: EditPane to EditView
+### Example: EditPane to EditView
 
 ```Python
-#create a pane
+###create a pane
 pane = EditPane(translate("Add"), closeable=True, iconURL="icon-add",iconClasses=["modul_%s" % self.parent().parent().module, "apptype_list", "action_add" ])
-#add a pane
+###add a pane
 conf["mainWindow"].stackPane( pane )
-#create a widget
+###create a widget
 edwg = EditWidget(self.parent().parent().module, EditWidget.appList, context=self.parent().parent().context)
-#add a widget to pane
+###add a widget to pane
 pane.addWidget( edwg )
 ```
 With views we now have an editView which always contains the edit widget. (/views/edit)
