@@ -40,6 +40,7 @@ The display is controlled by the handler in the adminInfo. The following values 
 * replace imports
 * remove old css classes like "icon"
 * add new css Classes: ["btn","bar-item", "btn--small"]
+   * optional additional classes: btn--primary, btn--add, btn--edit, btn--danger, btn--viur
 * add an Icon to the Button:
    * add icon="icon-XX" to the Button super-call
 
