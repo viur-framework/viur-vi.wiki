@@ -1,3 +1,9 @@
+# EntryActions
+To add actions to the second actionbar use the key entryAction in the adminInfo
+```Python
+"entryActions":[ "preview" ],
+```
+
 # Tree / Hierarchy / File / Browser Handler
 
 There are different ways to display a hierarchy or a tree.
